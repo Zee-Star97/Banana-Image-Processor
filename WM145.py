@@ -2,6 +2,7 @@
 import os
 import tkinter as tk
 from tkinter import filedialog
+from PIL import Image, ImageTk
 
 #Creating the GUI window
 window = tk.Tk()
@@ -18,16 +19,18 @@ frm_buttons = tk.Frame(window, relief=tk.RAISED, bd=2)
 frm_buttons.grid(row=0, column=0, sticky="ns")
 image_frame.grid(row=0, column=1, sticky="nsew")
 
-file_path = ''
+
 
 #Making the command for the file retrieval button
 def browse_file():
-    global file_path
     hidden_window = tk.Tk()
     hidden_window.withdraw()
 
     #Stores the given file path for later access
-    file_path = filedialog.askopenfilename()
+    file_path = filedialog.askopenfilename(
+        title = "Select an image file",
+        filetypes = (("Image files", "*.jpg *jpeg *.png"), ("All files", "*.*"))
+    )
     
 
     #Prevents trying to print file path if user cancels
