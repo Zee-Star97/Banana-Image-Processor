@@ -1,6 +1,7 @@
 #adding the necessary modules 
 import os
 import tkinter as tk
+from tkinter import filedialog
 
 #Creating the GUI window
 window = tk.Tk()
@@ -17,8 +18,23 @@ frm_buttons = tk.Frame(window, relief=tk.RAISED, bd=2)
 frm_buttons.grid(row=0, column=0, sticky="ns")
 image_frame.grid(row=0, column=1, sticky="nsew")
 
+#Making the command for the file retrieval button
+def browse_file():
+    hidden_window = tk.Tk()
+    hidden_window.withdraw()
+
+    #Stores the given file path for later access
+    file_path = filedialog.askopenfilename()
+    
+    #Prevents trying to print file path if user cancels
+    if not file_path:
+        return
+
+    #Testing that the file path can be successfully retrieved
+    print(f"Selected file: {file_path}")
+
 #Making the buttons
-btn_open = tk.Button(frm_buttons, text="Open")
+btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
 btn_save = tk.Button(frm_buttons, text="Save As...")
 
 #Customising buttons
