@@ -32,13 +32,20 @@ def browse_file():
         filetypes = (("Image files", "*.jpg *jpeg *.png"), ("All files", "*.*"))
     )
     
-
+    #Saves chosen file as a local image
+    if file_path:
+        image = Image.open(file_path)
+        photo = ImageTk.PhotoImage(image)
     #Prevents trying to print file path if user cancels
-    if not file_path:
+    else:
         return
 
     #Testing that the file path can be successfully retrieved
     print(f"Selected file: {file_path}")
+
+    original_photo_label = tk.Label(image_frame, image=photo)
+    original_photo_label.image = photo
+    original_photo_label.pack()
 
 #Making the buttons
 btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
@@ -48,9 +55,7 @@ btn_save = tk.Button(frm_buttons, text="Save As...")
 btn_open.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
 btn_save.grid(row=1, column=0, sticky="ew", padx=5)
 
-original_photo_path = tk.PhotoImage(file='C://Users\zeesh\Pictures\Screenshots\Screenshot 2025-01-11 214114.png')
-original_photo = tk.Label(image_frame, image=original_photo_path)
-original_photo.pack()
+
 
 
 window.mainloop()
