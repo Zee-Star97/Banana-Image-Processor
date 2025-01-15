@@ -8,7 +8,7 @@ window = tk.Tk()
 
 #Customising the window
 window.title("Image Processing Tool")
-window.geometry("600x500")
+window.geometry("900x500")
 window.rowconfigure(0, minsize=800, weight=1)
 window.columnconfigure(1, minsize=800, weight=1)
 
@@ -18,6 +18,7 @@ frm_buttons = tk.Frame(window, relief=tk.RAISED, bd=2)
 frm_buttons.grid(row=0, column=0, sticky="ns")
 image_frame.grid(row=0, column=1, sticky="nsew")
 
+
 #Making the command for the file retrieval button
 def browse_file():
     hidden_window = tk.Tk()
@@ -26,6 +27,7 @@ def browse_file():
     #Stores the given file path for later access
     file_path = filedialog.askopenfilename()
     
+
     #Prevents trying to print file path if user cancels
     if not file_path:
         return
