@@ -35,7 +35,7 @@ def browse_file():
     #Saves chosen file as a local image
     if file_path:
         image1 = Image.open(file_path)
-        image1 = image1.resize((300,400), Image.LANCZOS) #Resizing the image to specific parameters
+        image1 = image1.resize((300, 400), Image.LANCZOS)
         photo1 = ImageTk.PhotoImage(image1)
     #Prevents trying to print file path if user cancels
     else:
