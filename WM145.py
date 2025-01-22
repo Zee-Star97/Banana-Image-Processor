@@ -34,8 +34,9 @@ def browse_file():
     
     #Saves chosen file as a local image
     if file_path:
-        image = Image.open(file_path)
-        photo = ImageTk.PhotoImage(image)
+        image1 = Image.open(file_path)
+        image1 = image1.resize((300,400), Image.LANCZOS) #Resizing the image to specific parameters
+        photo1 = ImageTk.PhotoImage(image1)
     #Prevents trying to print file path if user cancels
     else:
         return
@@ -43,9 +44,10 @@ def browse_file():
     #Testing that the file path can be successfully retrieved
     print(f"Selected file: {file_path}")
 
-    original_photo_label = tk.Label(image_frame, image=photo)
-    original_photo_label.image = photo
-    original_photo_label.pack()
+
+    original_photo_label = tk.Label(image_frame, image=photo1, height=600, width=300) #Creating an image frame for the first image
+    original_photo_label.image = photo1
+    original_photo_label.place(relheight=0.65, relwidth=0.4) #Placing the image at relative height and width
 
 #Making the buttons
 btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
