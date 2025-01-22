@@ -2,6 +2,7 @@
 import os
 import tkinter as tk
 from tkinter import filedialog
+from PIL import Image, ImageTk
 
 #Creating the GUI window
 window = tk.Tk()
@@ -19,21 +20,34 @@ frm_buttons.grid(row=0, column=0, sticky="ns")
 image_frame.grid(row=0, column=1, sticky="nsew")
 
 
+
 #Making the command for the file retrieval button
 def browse_file():
     hidden_window = tk.Tk()
     hidden_window.withdraw()
 
     #Stores the given file path for later access
-    file_path = filedialog.askopenfilename()
+    file_path = filedialog.askopenfilename(
+        title = "Select an image file",
+        filetypes = (("Image files", "*.jpg *jpeg *.png"), ("All files", "*.*"))
+    )
     
-
+    #Saves chosen file as a local image
+    if file_path:
+        image1 = Image.open(file_path)
+        image1 = image1.resize((300, 400), Image.LANCZOS)
+        photo1 = ImageTk.PhotoImage(image1)
     #Prevents trying to print file path if user cancels
-    if not file_path:
+    else:
         return
 
     #Testing that the file path can be successfully retrieved
     print(f"Selected file: {file_path}")
+
+
+    original_photo_label = tk.Label(image_frame, image=photo1, height=600, width=300) #Creating an image frame for the first image
+    original_photo_label.image = photo1
+    original_photo_label.place(relheight=0.65, relwidth=0.4) #Placing the image at relative height and width
 
 #Making the buttons
 btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
@@ -42,6 +56,8 @@ btn_save = tk.Button(frm_buttons, text="Save As...")
 #Customising buttons
 btn_open.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
 btn_save.grid(row=1, column=0, sticky="ew", padx=5)
+
+
 
 
 window.mainloop()
