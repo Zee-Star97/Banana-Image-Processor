@@ -60,18 +60,18 @@ def browse_file():
     frm_labels.grid(row=0, column=0, sticky="ns")
 
     #Creating and customising labels for each input
-    lbl_Name = tk.Label(frm_labels, text="Name of Photo:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
+    lbl_Name = tk.Label(frm_labels, text="Name of Photo:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2,)
     lbl_Date = tk.Label(frm_labels, text="Date photo was taken:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
     lbl_Date2 = tk.Label(frm_labels, text="Date photo was submitted:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
     lbl_Photographer = tk.Label(frm_labels, text="Name of Photographer:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
     lbl_Desc = tk.Label(frm_labels, text="Description of photo (Max 250 characters):", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
 
     #Placing labels
-    lbl_Name.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
-    lbl_Date.grid(row=1, column=0, sticky="ew", padx=5, pady=5)
-    lbl_Date2.grid(row=2, column=0, sticky="ew", padx=5, pady=5)
-    lbl_Photographer.grid(row=3, column=0, sticky="ew", padx=5, pady=5)
-    lbl_Desc.grid(row=4, column=0, sticky="ew", padx=5, pady=5)
+    lbl_Name.grid(row=0, column=0, sticky="e", padx=5, pady=5)
+    lbl_Date.grid(row=1, column=0, sticky="e", padx=5, pady=5)
+    lbl_Date2.grid(row=2, column=0, sticky="e", padx=5, pady=5)
+    lbl_Photographer.grid(row=3, column=0, sticky="e", padx=5, pady=5)
+    lbl_Desc.grid(row=4, column=0, sticky="e", padx=5, pady=5)
 
 #Making the buttons
 btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
