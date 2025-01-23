@@ -60,11 +60,11 @@ def browse_file():
     frm_labels.grid(row=0, column=0, sticky="ns")
 
     #Names of each input
-    lbl_Name = tk.Label(frm_labels, text="Name of Photo:")
-    lbl_Date = tk.Label(frm_labels, text="Date photo was taken:")
-    lbl_Date2 = tk.Label(frm_labels, text="Date photo was submitted:")
-    lbl_Photographer = tk.Label(frm_labels, text="Name of Photographer:")
-    lbl_Desc = tk.Label(frm_labels, text="Description of photo (Max 250 characters):")
+    lbl_Name = tk.Label(frm_labels, text="Name of Photo:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
+    lbl_Date = tk.Label(frm_labels, text="Date photo was taken:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
+    lbl_Date2 = tk.Label(frm_labels, text="Date photo was submitted:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
+    lbl_Photographer = tk.Label(frm_labels, text="Name of Photographer:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
+    lbl_Desc = tk.Label(frm_labels, text="Description of photo (Max 250 characters):", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
 
     #Customising labels
     lbl_Name.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
