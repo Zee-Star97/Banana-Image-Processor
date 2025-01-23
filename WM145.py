@@ -60,12 +60,12 @@ def browse_file():
     frm_labels.grid(row=0, column=0, sticky="ns")
 
     #Names of each input
-    btn_open = tk.Label(frm_labels, text="Open")
-    btn_save = tk.Label(frm_labels, text="Save As")
+    btn_Name = tk.Label(frm_labels, text="Name of Photo:")
+    btn_Date = tk.Label(frm_labels, text="Date photo was taken:")
 
     #Customising labels
-    btn_open.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
-    btn_save.grid(row=1, column=0, sticky="ew", padx=5)
+    btn_Name.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
+    btn_Date.grid(row=1, column=0, sticky="ew", padx=5)
 
 #Making the buttons
 btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
