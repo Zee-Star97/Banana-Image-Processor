@@ -66,18 +66,18 @@ def browse_file():
     lbl_Photographer = tk.Label(frm_labels, text="Name of Photographer:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
     lbl_Desc = tk.Label(frm_labels, text="Description of photo (Max 250 characters):", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
 
-    #Placing labels
+    #Placing labels on window
     lbl_Name.grid(row=0, column=0, sticky="e", padx=5, pady=5)
     lbl_Date.grid(row=1, column=0, sticky="e", padx=5, pady=5)
     lbl_Date2.grid(row=2, column=0, sticky="e", padx=5, pady=5)
     lbl_Photographer.grid(row=3, column=0, sticky="e", padx=5, pady=5)
     lbl_Desc.grid(row=4, column=0, sticky="e", padx=5, pady=5)
 
-#Making the buttons
+#Making the open and save buttons
 btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
 btn_save = tk.Button(frm_buttons, text="Save As...")
 
-#Customising buttons
+#Placing buttons on main window
 btn_open.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
 btn_save.grid(row=1, column=0, sticky="ew", padx=5)
 
