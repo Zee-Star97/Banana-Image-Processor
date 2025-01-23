@@ -42,7 +42,7 @@ def browse_file():
         return
 
 
-    original_photo_label = tk.Label(image_frame, image=photo1, height=600, width=300) #Creating an image frame for the first image
+    original_photo_label = tk.Label(image_frame, image=photo1, text='Original Image', compound='top', height=600, width=300) #Creating an image frame for the first image
     original_photo_label.image = photo1
     original_photo_label.place(relheight=0.65, relwidth=0.4) #Placing the image at relative height and width
 
@@ -59,14 +59,14 @@ def browse_file():
     frm_labels = tk.Frame(formwindow, bd=2)
     frm_labels.grid(row=0, column=0, sticky="ns")
 
-    #Names of each input
+    #Creating and customising labels for each input
     lbl_Name = tk.Label(frm_labels, text="Name of Photo:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
     lbl_Date = tk.Label(frm_labels, text="Date photo was taken:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
     lbl_Date2 = tk.Label(frm_labels, text="Date photo was submitted:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
     lbl_Photographer = tk.Label(frm_labels, text="Name of Photographer:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
     lbl_Desc = tk.Label(frm_labels, text="Description of photo (Max 250 characters):", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
 
-    #Customising labels
+    #Placing labels
     lbl_Name.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
     lbl_Date.grid(row=1, column=0, sticky="ew", padx=5, pady=5)
     lbl_Date2.grid(row=2, column=0, sticky="ew", padx=5, pady=5)
