@@ -50,7 +50,7 @@ def browse_file():
     #Creating a new window for the image details form
     formwindow = tk.Tk()
     formwindow.title("Photo Details")
-    formwindow.geometry("900x500")
+    formwindow.geometry("500x300")
 
     #Organising rows and columns for inputs
     formwindow.rowconfigure(0, minsize=800, weight=1)
