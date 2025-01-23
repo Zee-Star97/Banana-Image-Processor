@@ -41,13 +41,31 @@ def browse_file():
     else:
         return
 
-    #Testing that the file path can be successfully retrieved
-    print(f"Selected file: {file_path}")
-
 
     original_photo_label = tk.Label(image_frame, image=photo1, height=600, width=300) #Creating an image frame for the first image
     original_photo_label.image = photo1
     original_photo_label.place(relheight=0.65, relwidth=0.4) #Placing the image at relative height and width
+
+
+    #Creating a new window for the image details form
+    formwindow = tk.Tk()
+    formwindow.title("Photo Details")
+    formwindow.geometry("900x500")
+
+    #Organising rows and columns for inputs
+    formwindow.rowconfigure(0, minsize=800, weight=1)
+    formwindow.columnconfigure(1, minsize=800, weight=1)
+
+    frm_labels = tk.Frame(formwindow, bd=2)
+    frm_labels.grid(row=0, column=0, sticky="ns")
+
+    #Names of each input
+    btn_open = tk.Label(frm_labels, text="Open")
+    btn_save = tk.Label(frm_labels, text="Save As")
+
+    #Customising labels
+    btn_open.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
+    btn_save.grid(row=1, column=0, sticky="ew", padx=5)
 
 #Making the buttons
 btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
