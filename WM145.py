@@ -1,4 +1,4 @@
-#adding the necessary modules 
+#Adding the necessary modules 
 import os
 import tkinter as tk
 from tkinter import filedialog
