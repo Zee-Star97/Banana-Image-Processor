@@ -92,6 +92,14 @@ def browse_file():
     entry_Date2.grid(row=2, column=1, sticky="w", padx=5, pady=7)
     entry_Photographer.grid(row=3, column=1, sticky="w", padx=5, pady=7)
     entry_Desc.grid(row=4, column=1, sticky="w", padx=5, pady=7)
+
+    #Making an interactive command for a submit button
+    def submit_function():
+        formwindow.destroy()
+
+    #Making a submit button for the data
+    btn_submit = tk.Button(formwindow, text="Submit", relief=tk.RAISED, bd=2, command=submit_function)
+    btn_submit.place(x=310, y=200)
     
 
 #Making the open and save buttons
