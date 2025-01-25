@@ -51,6 +51,7 @@ def browse_file():
     formwindow = tk.Tk()
     formwindow.title("Photo Details")
     formwindow.geometry("500x300")
+    formwindow.resizable(False,False)
     
 
 
