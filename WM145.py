@@ -51,20 +51,23 @@ def browse_file():
     formwindow = tk.Tk()
     formwindow.title("Photo Details")
     formwindow.geometry("500x300")
+    
+
 
     #Organising rows and columns for inputs
-    formwindow.rowconfigure(0, minsize=800, weight=1)
-    formwindow.columnconfigure(1, minsize=800, weight=1)
+    formwindow.rowconfigure(0, minsize=800)
+    formwindow.columnconfigure(0, minsize=100)
+    formwindow.columnconfigure(1, minsize=100)
 
     frm_labels = tk.Frame(formwindow, bd=2)
     frm_labels.grid(row=0, column=0, sticky="ns")
 
     #Creating and customising labels for each input
-    lbl_Name = tk.Label(frm_labels, text="Name of Photo:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2,)
-    lbl_Date = tk.Label(frm_labels, text="Date photo was taken:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
-    lbl_Date2 = tk.Label(frm_labels, text="Date photo was submitted:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
-    lbl_Photographer = tk.Label(frm_labels, text="Name of Photographer:", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
-    lbl_Desc = tk.Label(frm_labels, text="Description of photo (Max 250 characters):", font=("Helvetica", 10), relief=tk.GROOVE, bd =2)
+    lbl_Name = tk.Label(frm_labels, text="Name of Photo:", font=("Helvetica", 10), relief=tk.GROOVE)
+    lbl_Date = tk.Label(frm_labels, text="Date photo was taken:", font=("Helvetica", 10), relief=tk.GROOVE)
+    lbl_Date2 = tk.Label(frm_labels, text="Date photo was submitted:", font=("Helvetica", 10), relief=tk.GROOVE)
+    lbl_Photographer = tk.Label(frm_labels, text="Name of Photographer:", font=("Helvetica", 10), relief=tk.GROOVE)
+    lbl_Desc = tk.Label(frm_labels, text="Description of photo (Max 250 characters):", font=("Helvetica", 10), relief=tk.GROOVE)
 
     #Placing labels on window
     lbl_Name.grid(row=0, column=0, sticky="e", padx=5, pady=5)
@@ -72,6 +75,24 @@ def browse_file():
     lbl_Date2.grid(row=2, column=0, sticky="e", padx=5, pady=5)
     lbl_Photographer.grid(row=3, column=0, sticky="e", padx=5, pady=5)
     lbl_Desc.grid(row=4, column=0, sticky="e", padx=5, pady=5)
+
+    frm_entry = tk.Frame(formwindow, bd=2)
+    frm_entry.grid(row=0, column=1, sticky="ns")
+
+    #Creating text boxes for each input
+    entry_Name = tk.Entry(frm_entry, relief=tk.RAISED)
+    entry_Date = tk.Entry(frm_entry, relief=tk.RAISED)
+    entry_Date2 = tk.Entry(frm_entry, relief=tk.RAISED)
+    entry_Photographer = tk.Entry(frm_entry, relief=tk.RAISED)
+    entry_Desc = tk.Entry(frm_entry, relief=tk.RAISED)
+
+    #Placing text boxes on window
+    entry_Name.grid(row=0, column=1, sticky="w", padx=5, pady=7)
+    entry_Date.grid(row=1, column=1, sticky="w", padx=5, pady=7)
+    entry_Date2.grid(row=2, column=1, sticky="w", padx=5, pady=7)
+    entry_Photographer.grid(row=3, column=1, sticky="w", padx=5, pady=7)
+    entry_Desc.grid(row=4, column=1, sticky="w", padx=5, pady=7)
+    
 
 #Making the open and save buttons
 btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
