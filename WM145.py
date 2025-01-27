@@ -108,7 +108,7 @@ def browse_file():
 
         #These booleans will be used to specify the error message to be displayed based on why the validity check failed 
         allow_destroy_presence = False 
-        allow_destroy_type = False
+        allow_destroy_format = False
 
         #Creating arrays for both the entry boxes, and the corresponding booleans which determine if they are empty
         entries = [entry_Name, entry_Date, entry_Date2, entry_Photographer, entry_Desc]
@@ -116,13 +116,17 @@ def browse_file():
 
         #This iterative function will perform a presence check for each entry
         for i in entries:  
-            if entries.index(i) == 2 or entries.index == 3: #First the function will check for specific cases to also run type checking
+            if entries.index(i) == 1 or entries.index == 2: #First the function will check for specific cases to also run type checking
                 format_date = "%y-%m-%d"
                 try:      #This try block will validate whether the given dates are in the correct format
                     datetime.strptime(i.get(), format_date)
-                    allow_destroy_type = True
+                    allow_destroy_format = True
                 except ValueError:     
-                    return
+                    allow_destroy_format = False
+            elif entries.index(i) == 4:   #This section makes sure that the photo description is not more than 250 characters
+                description = i.get()
+                if description.__len__() > 250:
+                    allow_destroy_format = False
 
             if i.get() == "":
                 next
@@ -132,11 +136,13 @@ def browse_file():
                 allow_destroy_presence = True
                 next
 
-        if allow_destroy_presence and allow_destroy_type== True:
+        #Closes the window if the data is fine, otherwise outputs an error message
+        if allow_destroy_presence == True and allow_destroy_format== True:
             formwindow.destroy()
+        elif allow_destroy_format == False and allow_destroy_presence == True:
+            messagebox.showerror("Error", "Please ensure your entries are in the correct format (dates in dd/mm/yy, description less than 250 characters).")
         else:
-            messagebox.showerror("Error", "Please make sure you have filled in all the boxes!")
-
+            messagebox.showerror("Error", "Please ensure you fill out every box!")
     #Making a submit button for the data
     btn_submit = tk.Button(formwindow, text="Submit", relief=tk.RAISED, bd=2, command=submit_function)
     btn_submit.place(x=310, y=200)
