@@ -167,9 +167,9 @@ def browse_file():
         grey_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
     #Making the image processing buttons
-    btn_greyscale = tk.Button(frm_buttons, text="Greyscale Image", command=lambda: greyscale(image1))
-    btn_blur = tk.Button(frm_buttons, text="Image Blurring")
-    btn_Salt = tk.Button(frm_buttons, text="Salt and Pepper")
+    btn_greyscale = tk.Button(frm_buttons, text="Greyscale Image", command=lambda: greyscale(image1), bg='#44B2B8')
+    btn_blur = tk.Button(frm_buttons, text="Image Blurring", bg='#CFCE8C')
+    btn_Salt = tk.Button(frm_buttons, text="Salt and Pepper", bg='#5A4CCF')
 
     #Placing the buttons
     btn_greyscale.grid(row=2, column=0, sticky="ew", padx=5, pady=(50,5))
