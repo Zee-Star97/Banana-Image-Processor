@@ -1,6 +1,7 @@
 #Adding the necessary modules 
 import os
 import tkinter as tk
+import numpy as np
 from tkinter import filedialog
 from tkinter import messagebox
 from PIL import Image, ImageTk
@@ -58,9 +59,6 @@ def browse_file():
     formwindow.title("Photo Details")
     formwindow.geometry("500x300")
     formwindow.resizable(False,False)
-    
-    
-    
 
 
     #Organising rows and columns for inputs
@@ -149,14 +147,37 @@ def browse_file():
             messagebox.showerror("Error", "Please ensure your dates are valid (dd/mm/yyyy), and your photo description is less than 250 characters.")
         else:
             messagebox.showerror("Error", "Please ensure you fill out every box!")
+
     #Making a submit button for the data
     btn_submit = tk.Button(formwindow, text="Submit", relief=tk.RAISED, bd=2, command=submit_function)
     btn_submit.place(x=310, y=200)
+
+    #Making the function for greyscaling an image
+    def greyscale():
+        image2_array = np.array(image1)
+        greyscale_array = np.mean(image2_array, axis=2).astype(np.uint8)  #Averaging the pixels and outputting to 8-bit
+        photo = Image.fromarray(greyscale_array)
+        photo2 = ImageTk.PhotoImage(photo)
+
+        #Placing the image on the screen
+        grey_photo_label = tk.Label(image_frame, image=photo2, text='Greyscale Image', compound='top', height=600, width=300) 
+        grey_photo_label.image = photo2
+        grey_photo_label.place(relheight=0.65, relwidth=0.8)
+
+    #Making the image processing buttons
+    btn_greyscale = tk.Button(frm_buttons, text="Greyscale", command=greyscale())
+    btn_blur = tk.Button(frm_buttons, text="Image Blurring")
+    btn_Salt = tk.Button(frm_buttons, text="Remove Salt and Pepper")
+
+    #Placing the buttons
+    btn_greyscale.grid(row=2, column=0, pady=5)
     
 
 #Making the open and save buttons
 btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
 btn_save = tk.Button(frm_buttons, text="Save As...")
+
+
 
 #Placing buttons on main window
 btn_open.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
