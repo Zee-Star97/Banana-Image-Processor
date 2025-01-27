@@ -96,6 +96,26 @@ def browse_file():
 
     #Making an interactive command for a submit button
     def submit_function():
+
+        #This section is an attempt to make a presence check for each entry through using arrays for simplification
+        Name_empty = True
+        Date_empty = True
+        Date2_empty = True
+        Photographer_empty = True
+        Desc_empty = True
+
+        entries = [entry_Name, entry_Date, entry_Date2, entry_Photographer, entry_Desc]
+        empty = [Name_empty, Date_empty, Date2_empty, Photographer_empty, Desc_empty]
+
+        for i in entries:
+            if i.get() == "":
+                next
+            else:
+                index = entries.index(i)
+                empty[index] = False
+                next
+
+        
         formwindow.destroy()
 
     #Making a submit button for the data
