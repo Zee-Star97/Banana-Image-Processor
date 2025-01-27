@@ -51,7 +51,7 @@ def browse_file():
 
     original_photo_label = tk.Label(image_frame, image=photo1, text='Original Image', compound='top', height=600, width=300) #Creating an image frame for the first image
     original_photo_label.image = photo1
-    original_photo_label.grid(row=0, column=0) #Placing the image at relative height and width
+    original_photo_label.pack(side="left", padx=(25), pady=(25,300)) #Placing the image at relative height and width
 
     #Minimising the main window
     window.iconify()
@@ -164,7 +164,7 @@ def browse_file():
         #Placing the image on the screen
         grey_photo_label = tk.Label(image_frame, image=photo2, text='Greyscale Image', compound='top', height=600, width=300) 
         grey_photo_label.image = photo2
-        grey_photo_label.place(relheight=0.65, relwidth=0.8)
+        grey_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
     #Making the image processing buttons
     btn_greyscale = tk.Button(frm_buttons, text="Greyscale", command=greyscale(image1))
