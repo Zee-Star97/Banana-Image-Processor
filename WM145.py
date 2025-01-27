@@ -167,13 +167,16 @@ def browse_file():
         grey_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
     #Making the image processing buttons
-    btn_greyscale = tk.Button(frm_buttons, text="Greyscale", command=lambda: greyscale(image1))
+    btn_greyscale = tk.Button(frm_buttons, text="Greyscale Image", command=lambda: greyscale(image1))
     btn_blur = tk.Button(frm_buttons, text="Image Blurring")
-    btn_Salt = tk.Button(frm_buttons, text="Remove Salt and Pepper")
+    btn_Salt = tk.Button(frm_buttons, text="Salt and Pepper")
 
     #Placing the buttons
-    btn_greyscale.grid(row=2, column=0, sticky="ew", padx=5, pady=5)
+    btn_greyscale.grid(row=2, column=0, sticky="ew", padx=5, pady=(50,5))
+    btn_blur.grid(row=3, column=0, sticky="ew", padx=5, pady=5)
+    btn_Salt.grid(row=4, column=0, sticky="ew", padx=5, pady=5)
     
+
 
 #Making the open and save buttons
 btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
