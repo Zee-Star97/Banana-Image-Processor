@@ -2,7 +2,9 @@
 import os
 import tkinter as tk
 from tkinter import filedialog
+from tkinter import messagebox
 from PIL import Image, ImageTk
+from datetime import datetime
 
 #Creating the GUI window
 window = tk.Tk()
@@ -97,26 +99,43 @@ def browse_file():
     #Making an interactive command for a submit button
     def submit_function():
 
-        #This section is an attempt to make a presence check for each entry through using arrays for simplification
+        #This section is the start of creating validity checking for each entry through using arrays for simplification
         Name_empty = True
         Date_empty = True
         Date2_empty = True
         Photographer_empty = True
         Desc_empty = True
 
+        #These booleans will be used to specify the error message to be displayed based on why the validity check failed 
+        allow_destroy_presence = False 
+        allow_destroy_type = False
+
+        #Creating arrays for both the entry boxes, and the corresponding booleans which determine if they are empty
         entries = [entry_Name, entry_Date, entry_Date2, entry_Photographer, entry_Desc]
         empty = [Name_empty, Date_empty, Date2_empty, Photographer_empty, Desc_empty]
 
-        for i in entries:
+        #This iterative function will perform a presence check for each entry
+        for i in entries:  
+            if entries.index(i) == 2 or entries.index == 3: #First the function will check for specific cases to also run type checking
+                format_date = "%y-%m-%d"
+                try:      #This try block will validate whether the given dates are in the correct format
+                    datetime.strptime(i.get(), format_date)
+                    allow_destroy_type = True
+                except ValueError:     
+                    return
+
             if i.get() == "":
                 next
             else:
                 index = entries.index(i)
                 empty[index] = False
+                allow_destroy_presence = True
                 next
 
-        
-        formwindow.destroy()
+        if allow_destroy_presence and allow_destroy_type== True:
+            formwindow.destroy()
+        else:
+            messagebox.showerror("Error", "Please make sure you have filled in all the boxes!")
 
     #Making a submit button for the data
     btn_submit = tk.Button(formwindow, text="Submit", relief=tk.RAISED, bd=2, command=submit_function)
