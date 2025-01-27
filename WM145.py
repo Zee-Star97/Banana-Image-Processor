@@ -15,6 +15,8 @@ window.geometry("900x500")
 window.rowconfigure(0, minsize=800, weight=1)
 window.columnconfigure(1, minsize=800, weight=1)
 
+
+
 #Making frames for the different components
 image_frame = tk.Frame(window, relief=tk.RAISED, bd=2)
 frm_buttons = tk.Frame(window, relief=tk.RAISED, bd=2)
@@ -48,12 +50,16 @@ def browse_file():
     original_photo_label.image = photo1
     original_photo_label.place(relheight=0.65, relwidth=0.4) #Placing the image at relative height and width
 
+    #Minimising the main window
+    window.iconify()
 
     #Creating a new window for the image details form
-    formwindow = tk.Tk()
+    formwindow = tk.Toplevel(window)
     formwindow.title("Photo Details")
     formwindow.geometry("500x300")
     formwindow.resizable(False,False)
+    
+    
     
 
 
@@ -117,7 +123,7 @@ def browse_file():
         #This iterative function will perform a presence check for each entry
         for i in entries:  
             if entries.index(i) == 1 or entries.index == 2: #First the function will check for specific cases to also run type checking
-                format_date = "%y-%m-%d"
+                format_date = "%d/%m/%Y"
                 try:      #This try block will validate whether the given dates are in the correct format
                     datetime.strptime(i.get(), format_date)
                     allow_destroy_format = True
@@ -140,7 +146,7 @@ def browse_file():
         if allow_destroy_presence == True and allow_destroy_format== True:
             formwindow.destroy()
         elif allow_destroy_format == False and allow_destroy_presence == True:
-            messagebox.showerror("Error", "Please ensure your entries are in the correct format (dates in dd/mm/yy, description less than 250 characters).")
+            messagebox.showerror("Error", "Please ensure your dates are valid (dd/mm/yyyy), and your photo description is less than 250 characters.")
         else:
             messagebox.showerror("Error", "Please ensure you fill out every box!")
     #Making a submit button for the data
