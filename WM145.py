@@ -24,7 +24,9 @@ frm_buttons = tk.Frame(window, relief=tk.RAISED, bd=2)
 frm_buttons.grid(row=0, column=0, sticky="ns")
 image_frame.grid(row=0, column=1, sticky="nsew")
 
-
+image_frame.columnconfigure(0, weight=1)
+image_frame.columnconfigure(1, weight=1)
+image_frame.columnconfigure(2, weight=1)
 
 #Making the command for the file retrieval button
 def browse_file():
@@ -42,14 +44,14 @@ def browse_file():
         image1 = Image.open(file_path)
         image1 = image1.resize((300, 400), Image.LANCZOS)
         photo1 = ImageTk.PhotoImage(image1)
-    #Prevents trying to print file path if user cancels
+    #Prevents trying to save file path if user cancels
     else:
         return
 
 
     original_photo_label = tk.Label(image_frame, image=photo1, text='Original Image', compound='top', height=600, width=300) #Creating an image frame for the first image
     original_photo_label.image = photo1
-    original_photo_label.place(relheight=0.65, relwidth=0.4) #Placing the image at relative height and width
+    original_photo_label.grid(row=0, column=0) #Placing the image at relative height and width
 
     #Minimising the main window
     window.iconify()
@@ -153,7 +155,7 @@ def browse_file():
     btn_submit.place(x=310, y=200)
 
     #Making the function for greyscaling an image
-    def greyscale():
+    def greyscale(image1):
         image2_array = np.array(image1)
         greyscale_array = np.mean(image2_array, axis=2).astype(np.uint8)  #Averaging the pixels and outputting to 8-bit
         photo = Image.fromarray(greyscale_array)
@@ -165,12 +167,12 @@ def browse_file():
         grey_photo_label.place(relheight=0.65, relwidth=0.8)
 
     #Making the image processing buttons
-    btn_greyscale = tk.Button(frm_buttons, text="Greyscale", command=greyscale())
+    btn_greyscale = tk.Button(frm_buttons, text="Greyscale", command=greyscale(image1))
     btn_blur = tk.Button(frm_buttons, text="Image Blurring")
     btn_Salt = tk.Button(frm_buttons, text="Remove Salt and Pepper")
 
     #Placing the buttons
-    btn_greyscale.grid(row=2, column=0, pady=5)
+    btn_greyscale.grid(row=2, column=0, sticky="ew", padx=5, pady=5)
     
 
 #Making the open and save buttons
@@ -181,7 +183,7 @@ btn_save = tk.Button(frm_buttons, text="Save As...")
 
 #Placing buttons on main window
 btn_open.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
-btn_save.grid(row=1, column=0, sticky="ew", padx=5)
+btn_save.grid(row=1, column=0, sticky="ew", padx=5, pady=5)
 
 
 
