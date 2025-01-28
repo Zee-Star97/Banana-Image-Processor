@@ -194,9 +194,9 @@ def browse_file():
         iphoto2 = ImageTk.PhotoImage(iphoto)
 
         #Placing the image on the screen
-        salt_photo_label = tk.Label(image_frame, image=iphoto2, text='Noise filtered Image', compound='top', height=600, width=300) 
-        salt_photo_label.image = iphoto2
-        salt_photo_label.pack(side="right", padx=(25), pady=(25,300))
+        invert_photo_label = tk.Label(image_frame, image=iphoto2, text='Noise filtered Image', compound='top', height=600, width=300) 
+        invert_photo_label.image = iphoto2
+        invert_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
 
 
