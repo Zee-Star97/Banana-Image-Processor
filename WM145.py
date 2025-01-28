@@ -201,8 +201,9 @@ def browse_file():
     #Making the function for Salt-and-Pepper noise removal
     def invert(image1):
         check_image(image_frame)
-        iphoto = ImageOps.invert(image1)
-        iphoto2 = ImageTk.PhotoImage(iphoto)
+        iphoto = image1.convert('RGB')
+        iphoto2 = ImageOps.invert(iphoto)
+        iphoto2 = ImageTk.PhotoImage(iphoto2)
 
         #Placing the image on the screen
         invert_photo_label = tk.Label(image_frame, image=iphoto2, text='Inverted Image', compound='top', height=600, width=300) 
@@ -210,7 +211,7 @@ def browse_file():
         invert_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
     #Making the function for the save button
-    def save(image_frame):
+    def save():
         for widget in image_frame.winfo_children():
                 if widget != original_photo_label:
                     save_image = widget.image
