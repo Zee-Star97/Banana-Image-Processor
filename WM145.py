@@ -273,5 +273,5 @@ btn_open.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
 
 
 
-
+#Keeping the main window active
 window.mainloop()
