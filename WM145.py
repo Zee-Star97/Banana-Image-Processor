@@ -4,7 +4,7 @@ import tkinter as tk
 import numpy as np
 from tkinter import filedialog
 from tkinter import messagebox
-from PIL import Image, ImageTk
+from PIL import Image, ImageTk, ImageFilter
 from datetime import datetime
 
 #Creating the GUI window
@@ -158,17 +158,29 @@ def browse_file():
     def greyscale(image1):
         image2_array = np.array(image1)
         greyscale_array = np.mean(image2_array, axis=2).astype(np.uint8)  #Averaging the pixels and outputting to 8-bit
-        photo = Image.fromarray(greyscale_array)
-        photo2 = ImageTk.PhotoImage(photo)
+        gphoto = Image.fromarray(greyscale_array)
+        gphoto2 = ImageTk.PhotoImage(gphoto)
 
         #Placing the image on the screen
-        grey_photo_label = tk.Label(image_frame, image=photo2, text='Greyscale Image', compound='top', height=600, width=300) 
-        grey_photo_label.image = photo2
+        grey_photo_label = tk.Label(image_frame, image=gphoto2, text='Greyscale Image', compound='top', height=600, width=300) 
+        grey_photo_label.image = gphoto2
         grey_photo_label.pack(side="right", padx=(25), pady=(25,300))
+
+    #Making the function for blurring an image
+    def blur(image1):
+        bphoto_rgb = image1.convert('RGB')
+        bphoto2 = bphoto_rgb.filter(ImageFilter.BLUR)
+        bphoto2 = ImageTk.PhotoImage(bphoto2)
+
+        #Placing the image on the screen
+        blur_photo_label = tk.Label(image_frame, image=bphoto2, text='Greyscale Image', compound='top', height=600, width=300) 
+        blur_photo_label.image = bphoto2
+        blur_photo_label.pack(side="right", padx=(25), pady=(25,300))
+
 
     #Making the image processing buttons
     btn_greyscale = tk.Button(frm_buttons, text="Greyscale Image", command=lambda: greyscale(image1), bg='#44B2B8')
-    btn_blur = tk.Button(frm_buttons, text="Image Blurring", bg='#CFCE8C')
+    btn_blur = tk.Button(frm_buttons, text="Image Blurring", bg='#CFCE8C', command=lambda: blur(image1))
     btn_Salt = tk.Button(frm_buttons, text="Salt and Pepper", bg='#5A4CCF')
 
     #Placing the buttons
