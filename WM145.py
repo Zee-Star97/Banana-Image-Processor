@@ -225,7 +225,8 @@ def browse_file():
     btn_blur = tk.Button(frm_buttons, text="Image Blurring", bg='#CFCE8C', command=lambda: blur(image1))
     btn_invert = tk.Button(frm_buttons, text="Image Inversion", bg='#5A4CCF', command=lambda: invert(image1))
 
-    btn_save = tk.Button(frm_buttons, text="Save As...")
+    #Making a button to save the processed image
+    btn_save = tk.Button(frm_buttons, text="Save As...", command=save)
 
     #Placing the buttons
     btn_greyscale.grid(row=2, column=0, sticky="ew", padx=5, pady=(50,5))
@@ -237,7 +238,7 @@ def browse_file():
 
 
 #Making the open and save buttons
-btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
+btn_open = tk.Button(frm_buttons, text="Open File", command=browse_file)
 
 
 
