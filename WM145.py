@@ -1,11 +1,9 @@
 #Adding the necessary modules 
-import os
-import cv2
 import tkinter as tk
 import numpy as np
 from tkinter import filedialog
 from tkinter import messagebox
-from PIL import Image, ImageTk, ImageFilter, ImageOps, ImageGrab
+from PIL import Image, ImageTk, ImageFilter, ImageOps
 from datetime import datetime
 
 #Creating the GUI window
@@ -55,8 +53,8 @@ def browse_file():
     #Saves chosen file as a local image
     if file_path:
         image1 = Image.open(file_path)
-        image1 = image1.resize((300, 400), Image.LANCZOS)
-        photo1 = ImageTk.PhotoImage(image1)
+        image2 = image1.resize((300, 400), Image.LANCZOS)
+        photo1 = ImageTk.PhotoImage(image2)
     #Prevents trying to save file path if user cancels
     else:
         return
@@ -179,26 +177,33 @@ def browse_file():
         greyscale_array = np.mean(image2_array, axis=2).astype(np.uint8)  #Averaging the pixels and outputting to 8-bit
         global gphoto2
         gphoto2 = Image.fromarray(greyscale_array)
-        gphoto3 = ImageTk.PhotoImage(gphoto2)
+        gphoto3 = gphoto2.resize((300, 400), Image.LANCZOS)
+        gphoto4 = ImageTk.PhotoImage(gphoto3)
 
         #Placing the image on the screen
         global grey_photo_label
-        grey_photo_label = tk.Label(image_frame, image=gphoto3, text='Greyscale Image', compound='top', height=600, width=300, name='greyl') 
-        grey_photo_label.image = gphoto3
+        grey_photo_label = tk.Label(image_frame, image=gphoto4, text='Greyscale Image', compound='top', height=600, width=300, name='greyl') 
+        grey_photo_label.image = gphoto4
         grey_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
     #Making the function for blurring an image
     def blur(image1):
         check_image(image_frame)
+        #Big image - for saving as file
         bphoto_rgb = image1.convert('RGB')
         global bphoto2
         bphoto2 = bphoto_rgb.filter(ImageFilter.BLUR)  #Carrying out an image blur function
-        bphoto3 = ImageTk.PhotoImage(bphoto2)
+
+        #Small image - for image preview
+        bphoto_small = image1.resize((300, 400), Image.LANCZOS)
+        bphoto_small_rgb = bphoto_small.convert('RGB')
+        bphoto_small2 = bphoto_small_rgb.filter(ImageFilter.BLUR)
+        bphoto4 = ImageTk.PhotoImage(bphoto_small2)
 
         #Placing the image on the screen
         global blur_photo_label
-        blur_photo_label = tk.Label(image_frame, image=bphoto3, text='Blurred Image', compound='top', height=600, width=300, name='blurl') 
-        blur_photo_label.image = bphoto3
+        blur_photo_label = tk.Label(image_frame, image=bphoto4, text='Blurred Image', compound='top', height=600, width=300, name='blurl') 
+        blur_photo_label.image = bphoto4
         blur_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
     #Making the function for Salt-and-Pepper noise removal
@@ -207,12 +212,13 @@ def browse_file():
         iphoto = image1.convert('RGB')
         global iphoto2
         iphoto2 = ImageOps.invert(iphoto)
-        iphoto3 = ImageTk.PhotoImage(iphoto2)
+        iphoto3 = iphoto2.resize((300, 400), Image.LANCZOS)
+        iphoto4 = ImageTk.PhotoImage(iphoto3)
 
         #Placing the image on the screen
         global invert_photo_label
-        invert_photo_label = tk.Label(image_frame, image=iphoto3, text='Inverted Image', compound='top', height=600, width=300, name='invertl') 
-        invert_photo_label.image = iphoto3
+        invert_photo_label = tk.Label(image_frame, image=iphoto4, text='Inverted Image', compound='top', height=600, width=300, name='invertl') 
+        invert_photo_label.image = iphoto4
         invert_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
     #Making the function for the save button
