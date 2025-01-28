@@ -61,7 +61,6 @@ def browse_file():
     else:
         return
 
-
     original_photo_label = tk.Label(image_frame, image=photo1, text='Original Image', compound='top', height=600, width=300) #Creating an image frame for the first image
     original_photo_label.image = photo1
     original_photo_label.pack(side="left", padx=(25), pady=(25,300)) #Placing the image at relative height and width
@@ -178,12 +177,12 @@ def browse_file():
         check_image(image_frame)
         image2_array = np.array(image1)
         greyscale_array = np.mean(image2_array, axis=2).astype(np.uint8)  #Averaging the pixels and outputting to 8-bit
-        gphoto = Image.fromarray(greyscale_array)
-        gphoto2 = ImageTk.PhotoImage(gphoto)
+        gphoto2 = Image.fromarray(greyscale_array)
+        gphoto3 = ImageTk.PhotoImage(gphoto2)
 
         #Placing the image on the screen
-        grey_photo_label = tk.Label(image_frame, image=gphoto2, text='Greyscale Image', compound='top', height=600, width=300) 
-        grey_photo_label.image = gphoto2
+        grey_photo_label = tk.Label(image_frame, image=gphoto3, text='Greyscale Image', compound='top', height=600, width=300) 
+        grey_photo_label.image = gphoto3
         grey_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
     #Making the function for blurring an image
@@ -191,33 +190,37 @@ def browse_file():
         check_image(image_frame)
         bphoto_rgb = image1.convert('RGB')
         bphoto2 = bphoto_rgb.filter(ImageFilter.BLUR)  #Carrying out an image blur function
-        bphoto2 = ImageTk.PhotoImage(bphoto2)
+        bphoto3 = ImageTk.PhotoImage(bphoto2)
 
         #Placing the image on the screen
-        blur_photo_label = tk.Label(image_frame, image=bphoto2, text='Blurred Image', compound='top', height=600, width=300) 
-        blur_photo_label.image = bphoto2
+        blur_photo_label = tk.Label(image_frame, image=bphoto3, text='Blurred Image', compound='top', height=600, width=300) 
+        blur_photo_label.image = bphoto3
         blur_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
     #Making the function for Salt-and-Pepper noise removal
     def invert(image1):
         check_image(image_frame)
         iphoto = image1.convert('RGB')
+        global iphoto2
         iphoto2 = ImageOps.invert(iphoto)
-        iphoto2 = ImageTk.PhotoImage(iphoto2)
+        iphoto3 = ImageTk.PhotoImage(iphoto2)
 
         #Placing the image on the screen
-        invert_photo_label = tk.Label(image_frame, image=iphoto2, text='Inverted Image', compound='top', height=600, width=300) 
-        invert_photo_label.image = iphoto2
+        global invert_photo_label
+        invert_photo_label = tk.Label(image_frame, image=iphoto3, text='Inverted Image', compound='top', height=600, width=300) 
+        invert_photo_label.image = iphoto3
         invert_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
     #Making the function for the save button
     def save():
         for widget in image_frame.winfo_children():
-                if widget != original_photo_label:
-                    save_image = widget.image
-                    file_path = filedialog.asksaveasfile(defaultextension=".png", filetypes=[("PNG files", "*.png"), ("JPEG files", "*.jpg"), ("All files", "*.*")])
-                    if file_path:
-                        save_image.save(file_path)
+            if widget == invert_photo_label:
+                file_path = filedialog.asksaveasfilename(defaultextension=".png", filetypes=[("PNG files", "*.png"), ("JPEG files", "*.jpg"), ("All files", "*.*")])
+                if file_path:
+                    # Save the image to the selected path
+                    iphoto2.save(file_path)
+
+
 
 
     #Making the image processing buttons
