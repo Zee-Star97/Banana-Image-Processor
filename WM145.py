@@ -5,10 +5,11 @@ import tkinter as tk
 import numpy as np
 from tkinter import filedialog
 from tkinter import messagebox
-from PIL import Image, ImageTk, ImageFilter, ImageOps
+from PIL import Image, ImageTk, ImageFilter, ImageOps, ImageGrab
 from datetime import datetime
 
 #Creating the GUI window
+global window
 window = tk.Tk()
 
 
@@ -35,6 +36,15 @@ image_frame.columnconfigure(2, weight=1)
 def browse_file():
     hidden_window = tk.Tk()
     hidden_window.withdraw()
+
+    #Destroying any subwindows still open if user opens a new file
+    for screen in window.winfo_children():
+        if isinstance(screen, tk.Toplevel):
+            screen.destroy()
+
+    #Destroying any previous images if the user opens a new file
+    for widget in image_frame.winfo_children():
+        widget.destroy()
 
     #Stores the given file path for later access
     file_path = filedialog.askopenfilename(
@@ -157,6 +167,7 @@ def browse_file():
     btn_submit = tk.Button(formwindow, text="Submit", relief=tk.RAISED, bd=2, command=submit_function)
     btn_submit.place(x=310, y=200)
 
+    #This function deletes existing processed images before loading the next one
     def check_image(image_frame):
         for widget in image_frame.winfo_children():
                 if widget != original_photo_label:
@@ -194,10 +205,18 @@ def browse_file():
         iphoto2 = ImageTk.PhotoImage(iphoto)
 
         #Placing the image on the screen
-        invert_photo_label = tk.Label(image_frame, image=iphoto2, text='Noise filtered Image', compound='top', height=600, width=300) 
+        invert_photo_label = tk.Label(image_frame, image=iphoto2, text='Inverted Image', compound='top', height=600, width=300) 
         invert_photo_label.image = iphoto2
         invert_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
+    #Making the function for the save button
+    def save(image_frame):
+        for widget in image_frame.winfo_children():
+                if widget != original_photo_label:
+                    save_image = widget.image
+                    file_path = filedialog.asksaveasfile(defaultextension=".png", filetypes=[("PNG files", "*.png"), ("JPEG files", "*.jpg"), ("All files", "*.*")])
+                    if file_path:
+                        save_image.save(file_path)
 
 
     #Making the image processing buttons
@@ -205,22 +224,26 @@ def browse_file():
     btn_blur = tk.Button(frm_buttons, text="Image Blurring", bg='#CFCE8C', command=lambda: blur(image1))
     btn_invert = tk.Button(frm_buttons, text="Image Inversion", bg='#5A4CCF', command=lambda: invert(image1))
 
+    btn_save = tk.Button(frm_buttons, text="Save As...")
+
     #Placing the buttons
     btn_greyscale.grid(row=2, column=0, sticky="ew", padx=5, pady=(50,5))
     btn_blur.grid(row=3, column=0, sticky="ew", padx=5, pady=5)
     btn_invert.grid(row=4, column=0, sticky="ew", padx=5, pady=5)
+
+    btn_save.grid(row=1, column=0, sticky="ew", padx=5, pady=5)
     
 
 
 #Making the open and save buttons
 btn_open = tk.Button(frm_buttons, text="Open", command=browse_file)
-btn_save = tk.Button(frm_buttons, text="Save As...")
+
 
 
 
 #Placing buttons on main window
 btn_open.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
-btn_save.grid(row=1, column=0, sticky="ew", padx=5, pady=5)
+
 
 
 
