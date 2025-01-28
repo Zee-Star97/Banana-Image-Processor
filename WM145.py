@@ -1,5 +1,6 @@
 #Adding the necessary modules 
 import os
+import cv2
 import tkinter as tk
 import numpy as np
 from tkinter import filedialog
@@ -169,7 +170,7 @@ def browse_file():
     #Making the function for blurring an image
     def blur(image1):
         bphoto_rgb = image1.convert('RGB')
-        bphoto2 = bphoto_rgb.filter(ImageFilter.BLUR)
+        bphoto2 = bphoto_rgb.filter(ImageFilter.BLUR)  #Carrying out an image blur function
         bphoto2 = ImageTk.PhotoImage(bphoto2)
 
         #Placing the image on the screen
@@ -177,11 +178,26 @@ def browse_file():
         blur_photo_label.image = bphoto2
         blur_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
+    #Making the function for Salt-and-Pepper noise removal
+    def salt(image1):
+        sphoto_np = np.array(image1)
+        sphoto_cv = cv2.cvtColor(sphoto_np, cv2.COLOR_RGB2BGR)
+        sphoto = cv2.medianBlur(sphoto_cv, 5)   #This line performs a median blur for noise removal , the surrounding lines simply convert the image to and from the relevant formats
+        sphoto_np2 = cv2.cvtColor(sphoto, cv2.COLOR_BGR2RGB)
+        sphoto_pil = Image.fromarray(sphoto_np2)
+        sphoto2 = ImageTk.PhotoImage(sphoto_pil)
+
+        #Placing the image on the screen
+        salt_photo_label = tk.Label(image_frame, image=sphoto2, text='Noise filtered Image', compound='top', height=600, width=300) 
+        salt_photo_label.image = sphoto2
+        salt_photo_label.pack(side="right", padx=(25), pady=(25,300))
+
+
 
     #Making the image processing buttons
     btn_greyscale = tk.Button(frm_buttons, text="Greyscale Image", command=lambda: greyscale(image1), bg='#44B2B8')
     btn_blur = tk.Button(frm_buttons, text="Image Blurring", bg='#CFCE8C', command=lambda: blur(image1))
-    btn_Salt = tk.Button(frm_buttons, text="Salt and Pepper", bg='#5A4CCF')
+    btn_Salt = tk.Button(frm_buttons, text="Salt and Pepper", bg='#5A4CCF', command=lambda: salt(image1))
 
     #Placing the buttons
     btn_greyscale.grid(row=2, column=0, sticky="ew", padx=5, pady=(50,5))
