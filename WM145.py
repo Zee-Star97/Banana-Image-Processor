@@ -155,6 +155,7 @@ def browse_file():
         #Closes the window if the data is fine, otherwise outputs an error message
         if allow_destroy_presence == True and allow_destroy_format== True:
             formwindow.destroy()
+            window.deiconify()
         elif allow_destroy_format == False and allow_destroy_presence == True:
             messagebox.showerror("Error", "Please ensure your dates are valid (dd/mm/yyyy), and your photo description is less than 250 characters.")
         else:
