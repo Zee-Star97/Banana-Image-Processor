@@ -11,6 +11,7 @@ from datetime import datetime
 #Creating the GUI window
 window = tk.Tk()
 
+
 #Customising the window
 window.title("Image Processing Tool")
 window.geometry("900x500")
@@ -20,6 +21,7 @@ window.columnconfigure(1, minsize=800, weight=1)
 
 
 #Making frames for the different components
+global image_frame
 image_frame = tk.Frame(window, relief=tk.RAISED, bd=2)
 frm_buttons = tk.Frame(window, relief=tk.RAISED, bd=2)
 frm_buttons.grid(row=0, column=0, sticky="ns")
@@ -155,8 +157,14 @@ def browse_file():
     btn_submit = tk.Button(formwindow, text="Submit", relief=tk.RAISED, bd=2, command=submit_function)
     btn_submit.place(x=310, y=200)
 
+    def check_image(image_frame):
+        for widget in image_frame.winfo_children():
+                if widget != original_photo_label:
+                    widget.destroy()
+
     #Making the function for greyscaling an image
     def greyscale(image1):
+        check_image(image_frame)
         image2_array = np.array(image1)
         greyscale_array = np.mean(image2_array, axis=2).astype(np.uint8)  #Averaging the pixels and outputting to 8-bit
         gphoto = Image.fromarray(greyscale_array)
@@ -169,6 +177,7 @@ def browse_file():
 
     #Making the function for blurring an image
     def blur(image1):
+        check_image(image_frame)
         bphoto_rgb = image1.convert('RGB')
         bphoto2 = bphoto_rgb.filter(ImageFilter.BLUR)  #Carrying out an image blur function
         bphoto2 = ImageTk.PhotoImage(bphoto2)
@@ -180,6 +189,7 @@ def browse_file():
 
     #Making the function for Salt-and-Pepper noise removal
     def invert(image1):
+        check_image(image_frame)
         iphoto = ImageOps.invert(image1)
         iphoto2 = ImageTk.PhotoImage(iphoto)
 
