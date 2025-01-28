@@ -177,11 +177,13 @@ def browse_file():
         check_image(image_frame)
         image2_array = np.array(image1)
         greyscale_array = np.mean(image2_array, axis=2).astype(np.uint8)  #Averaging the pixels and outputting to 8-bit
+        global gphoto2
         gphoto2 = Image.fromarray(greyscale_array)
         gphoto3 = ImageTk.PhotoImage(gphoto2)
 
         #Placing the image on the screen
-        grey_photo_label = tk.Label(image_frame, image=gphoto3, text='Greyscale Image', compound='top', height=600, width=300) 
+        global grey_photo_label
+        grey_photo_label = tk.Label(image_frame, image=gphoto3, text='Greyscale Image', compound='top', height=600, width=300, name='greyl') 
         grey_photo_label.image = gphoto3
         grey_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
@@ -189,11 +191,13 @@ def browse_file():
     def blur(image1):
         check_image(image_frame)
         bphoto_rgb = image1.convert('RGB')
+        global bphoto2
         bphoto2 = bphoto_rgb.filter(ImageFilter.BLUR)  #Carrying out an image blur function
         bphoto3 = ImageTk.PhotoImage(bphoto2)
 
         #Placing the image on the screen
-        blur_photo_label = tk.Label(image_frame, image=bphoto3, text='Blurred Image', compound='top', height=600, width=300) 
+        global blur_photo_label
+        blur_photo_label = tk.Label(image_frame, image=bphoto3, text='Blurred Image', compound='top', height=600, width=300, name='blurl') 
         blur_photo_label.image = bphoto3
         blur_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
@@ -207,18 +211,28 @@ def browse_file():
 
         #Placing the image on the screen
         global invert_photo_label
-        invert_photo_label = tk.Label(image_frame, image=iphoto3, text='Inverted Image', compound='top', height=600, width=300) 
+        invert_photo_label = tk.Label(image_frame, image=iphoto3, text='Inverted Image', compound='top', height=600, width=300, name='invertl') 
         invert_photo_label.image = iphoto3
         invert_photo_label.pack(side="right", padx=(25), pady=(25,300))
 
     #Making the function for the save button
     def save():
         for widget in image_frame.winfo_children():
-            if widget == invert_photo_label:
+            if widget.winfo_name() == 'invertl':
                 file_path = filedialog.asksaveasfilename(defaultextension=".png", filetypes=[("PNG files", "*.png"), ("JPEG files", "*.jpg"), ("All files", "*.*")])
                 if file_path:
                     # Save the image to the selected path
                     iphoto2.save(file_path)
+            elif widget.winfo_name() == 'blurl':
+                file_path = filedialog.asksaveasfilename(defaultextension=".png", filetypes=[("PNG files", "*.png"), ("JPEG files", "*.jpg"), ("All files", "*.*")])
+                if file_path:
+                    # Save the image to the selected path
+                    bphoto2.save(file_path)
+            elif widget.winfo_name() == 'greyl':
+                file_path = filedialog.asksaveasfilename(defaultextension=".png", filetypes=[("PNG files", "*.png"), ("JPEG files", "*.jpg"), ("All files", "*.*")])
+                if file_path:
+                    # Save the image to the selected path
+                    gphoto2.save(file_path)
 
 
 
