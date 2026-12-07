@@ -32,8 +32,6 @@ image_frame.columnconfigure(2, weight=1)
 
 #Making the command for the file retrieval button
 def browse_file():
-    hidden_window = tk.Tk()
-    hidden_window.withdraw()
 
     #Destroying any subwindows still open if user opens a new file
     for screen in window.winfo_children():
@@ -47,7 +45,7 @@ def browse_file():
     #Stores the given file path for later access
     file_path = filedialog.askopenfilename(
         title = "Select an image file",
-        filetypes = (("Image files", "*.jpg *jpeg *.png"), ("All files", "*.*"))
+        filetypes = (("Image files", "*.jpg *.jpeg *.png"), ("All files", "*.*"))
     )
     
     #Saves chosen file as a local image
