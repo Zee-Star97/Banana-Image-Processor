@@ -83,8 +83,8 @@ def browse_file():
 
     #Creating and customising labels for each input
     lbl_Name = tk.Label(frm_labels, text="Name of Photo:", font=("Helvetica", 10), relief=tk.GROOVE)
-    lbl_Date = tk.Label(frm_labels, text="Date photo was taken:", font=("Helvetica", 10), relief=tk.GROOVE)
-    lbl_Date2 = tk.Label(frm_labels, text="Date photo was submitted:", font=("Helvetica", 10), relief=tk.GROOVE)
+    lbl_Date = tk.Label(frm_labels, text="Date photo was taken (dd/mm/yyyy):", font=("Helvetica", 10), relief=tk.GROOVE)
+    lbl_Date2 = tk.Label(frm_labels, text="Date photo was submitted (dd/mm/yyyy):", font=("Helvetica", 10), relief=tk.GROOVE)
     lbl_Photographer = tk.Label(frm_labels, text="Name of Photographer:", font=("Helvetica", 10), relief=tk.GROOVE)
     lbl_Desc = tk.Label(frm_labels, text="Description of photo (Max 250 characters):", font=("Helvetica", 10), relief=tk.GROOVE)
 
