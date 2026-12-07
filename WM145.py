@@ -87,11 +87,11 @@ def browse_file():
     lbl_Desc = tk.Label(frm_labels, text="Description of photo (Max 250 characters):", font=("Helvetica", 10), relief=tk.GROOVE)
 
     #Placing labels on window
-    lbl_Name.grid(row=0, column=0, sticky="e", padx=5, pady=5)
-    lbl_Date.grid(row=1, column=0, sticky="e", padx=5, pady=5)
-    lbl_Date2.grid(row=2, column=0, sticky="e", padx=5, pady=5)
-    lbl_Photographer.grid(row=3, column=0, sticky="e", padx=5, pady=5)
-    lbl_Desc.grid(row=4, column=0, sticky="e", padx=5, pady=5)
+    lbl_Name.grid(row=0, column=0, sticky="e", padx=5, pady=9)
+    lbl_Date.grid(row=1, column=0, sticky="e", padx=5, pady=9)
+    lbl_Date2.grid(row=2, column=0, sticky="e", padx=5, pady=9)
+    lbl_Photographer.grid(row=3, column=0, sticky="e", padx=5, pady=9)
+    lbl_Desc.grid(row=4, column=0, sticky="e", padx=5, pady=9)
 
     frm_entry = tk.Frame(formwindow, bd=2)
     frm_entry.grid(row=0, column=1, sticky="ns")
